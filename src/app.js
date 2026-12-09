@@ -6,6 +6,7 @@ const adminEventoRoutes = require('./routes/adminEventoRoutes')
 const eventoRoutes = require('./routes/eventoRoutes');
 const usuarioRoutes = require('./routes/usuarioRoutes')
 const standRoutes = require('./routes/standRoutes')
+const integracaoVemaiRoutes = require('./routes/integracaoVemaiRoutes')
 const { invalidarAoEscrever } = require('./utils/cache')
 const connectMongo = require('./config/mongo')
 const mongoose = require('mongoose')
@@ -67,5 +68,6 @@ app.use('/usuarios', usuarioRoutes)
 app.use('/stands', standRoutes)
 app.use('/admin/eventos', adminEventoRoutes)
 app.use('/admin/usuarios', adminUsuarioRoutes)
+app.use('/integracoes/vemai', integracaoVemaiRoutes)
 
 module.exports = app;
