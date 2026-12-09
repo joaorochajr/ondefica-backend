@@ -39,9 +39,26 @@ const EventoSchema = new mongoose.Schema({
     administradores: [{
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Usuario'
-    }]
+    }],
+    // De onde o evento veio: criado no próprio OndeFica ou enviado pelo VemAi
+    origem: {
+        type: String,
+        enum: ['ondefica', 'vemai'],
+        default: 'ondefica'
+    },
+    // Id do evento no sistema de origem (garante que o mesmo evento não duplica)
+    id_externo: {
+        type: String,
+        trim: true
+    }
 }, {
     timestamps: true
 })
+
+// Um evento externo só pode existir uma vez por origem
+EventoSchema.index(
+    { origem: 1, id_externo: 1 },
+    { unique: true, partialFilterExpression: { id_externo: { $type: 'string' } } }
+)
 
 module.exports = mongoose.model('Evento', EventoSchema)
